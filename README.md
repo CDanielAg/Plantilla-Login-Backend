@@ -4,11 +4,30 @@ API de autenticación con Spring Boot 4.1.1, Java 25, PostgreSQL, JWT RSA y refr
 
 ## Desarrollo local
 
-1. Inicia PostgreSQL y Mailpit desde `Plantilla-Login-Documentacion/deploy`.
-2. Copia `.env.example` y configura las variables necesarias.
-3. Ejecuta `./mvnw spring-boot:run`.
+### Aplicación completa con Docker
 
-La API se publica en `http://localhost:8081/api/v1` cuando se usa Docker Compose. Actuator expone `/actuator/health`.
+El entorno integrado está en `deploy` dentro de este repositorio. Desde la raíz
+del backend:
+
+```bash
+cd deploy
+cp .env.example .env
+docker compose up --build
+```
+
+Este Compose levanta PostgreSQL, Mailpit, el backend y el frontend. Para construir
+el frontend, `Plantilla-Login-Frontend` debe estar ubicado como repositorio hermano
+de `Plantilla-Login-Backend`.
+
+### Backend durante el desarrollo
+
+1. Desde `deploy`, inicia las dependencias necesarias con Docker Compose.
+2. Copia `.env.example` y configura las variables necesarias.
+3. Ejecuta `./mvnw spring-boot:run` desde la raíz del backend.
+
+Con Docker Compose, la aplicación se publica en `http://localhost:8080` y el
+frontend dirige las solicitudes de `/api` al backend. Actuator expone
+`/actuator/health` dentro del servicio del backend.
 
 ## Capas
 
